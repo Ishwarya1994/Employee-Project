@@ -1,0 +1,18 @@
+<form [formGroup]="empForm">
+        <h2>Add Employee</h2>
+    <div class="mb-3">
+        <label for="name">ID</label>
+        <input type="text" id="id" name="id" formControlName="id" required>
+    </div>
+    <div class="mb-3">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" formControlName="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="role">Role</label>
+        <input type="text" id="role" name="role" formControlName="role" required>
+        </div>
+        
+            <button type="submit" class="btn btn-primary" (click)="onSubmit()" [disabled]="empForm.invalid">Submit</button>
+            
+</form>

@@ -1,0 +1,62 @@
+<p>listemp works!</p>
+<!-- <table>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Role</th>
+        
+    </tr>
+    <tr *ngFor="let emp of employees">
+        <td>{{emp.id}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.role}}</td>
+       
+    </tr>
+</table> -->
+
+<!-- {{employees | json}} -->
+
+<!-- {{dataSource | json}} -->
+ 
+<table mat-table [dataSource]="dataSource">
+
+    <!--- Note that these columns can be defined in any order.
+          The actual rendered columns are set as a property on the row definition" -->
+  
+    <!-- id Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> id </th>
+      <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+    </ng-container>
+  
+    <!-- Name Column -->
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Name </th>
+      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+    </ng-container>
+  
+    <!-- role Column -->
+     <ng-container matColumnDef="role">
+      <th mat-header-cell *matHeaderCellDef> role </th>
+      <td mat-cell *matCellDef="let element"> {{element.role}} </td>
+    </ng-container>
+  
+  
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+
+  <mat-paginator [pageSize]="[5]" [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+
+  <!-- <div class="export-buttons">
+    <button mat-raised-button (click)="exportExcel()">Export to Excel</button>
+    <button mat-raised-button (click)="exportCSV()">Export to CSV</button>
+    <button mat-raised-button (click)="exportPDF()">Export to PDF</button>
+  </div> -->
+ 
+    <div class="export-buttons">
+        <button mat-raised-button (click)="exportExcel()"><fa-icon [icon] ="fileExcelIcon" size="lg"  style="color:green"></fa-icon></button>
+        <button mat-raised-button (click)="exportCSV()"><fa-icon [icon]="filePdfIcon" size="lg"  style="color:green"></fa-icon></button>
+        <button mat-raised-button (click)="exportPDF()"><fa-icon [icon]="fileCSVIcon"  size="lg" style="color:red"></fa-icon></button>
+    </div>
